@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Cost Model A composition laws: affine pre-composition free, sequential/parallel subadditive, conjugation exact",
+  "claim": "For Cost Model A exactly as defined in the credited keccak-f1600-and-circuit artifact (BF, gateSpan, MCAtMost over ZMod 2; Bit/Span/InSpan in the bundle are definitionally identical abbreviations of ZMod 2, the submodule type, and gate-span membership, introduced only to fit the canonical-statement byte limit), with no hypotheses beyond those stated: (1) affine pre-composition is free, MCAtMost F k and A affine imply MCAtMost (F o A) k, so the affine theta/rho/pi/iota layers before chi add no AND gates; (2) sequential composition is subadditive, MCAtMost F k1 and MCAtMost G k2 imply MCAtMost (G o F) (k1+k2); (3) parallel composition on disjoint input blocks is subadditive with the same bound, so batching independent instances has neither discount nor surcharge at this level; (4) AND-gate lower bounds transfer across invertible affine pre-layers; (5) affine conjugation on input and output preserves MCAtMost exactly (iff).",
+  "novelty": "Substance-first census 2026-12-14: the closest credited work, keccak-f1600-and-circuit, defines Cost Model A and composes concrete round programs but states no general composition law; open PR #278 proves only affine POST-composition invariance (output side); open PR #730 proves affine pre-layer invariance only for linear readout of one chi layer in its own defect model. Open-PR body searches on keccak-proving: pre-composition 0 hits, composition multiplicative only #278, subadditive/concatenat circuit/conjugation multiplicative 0 hits; no research-branch slug mentions composition/precomp/conjugation. The input-side, sequential, parallel, conjugation and lower-bound-transfer laws in this bundle are not stated in that closest work. Rechecked again 2026-12-14 immediately before the simplified resubmission: the only open-PR hits for pre-composition/subadditive/parallel composition are this PR #940 itself; #278 and #730 remain open and unchanged in scope.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/artifacts/keccak-f1600-and-circuit.json",
+      "relationship": "Credited Cost Model A baseline: BF, gateSpan and MCAtMost definitions transcribed from its Bound24 namespace (Bit/Span/InSpan are definitionally identical abbreviations for the canonical byte limit); it composes concrete Keccak round programs (1600 AND gates per round) but states no general pre-composition, sequential, parallel or conjugation law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/278",
+      "relationship": "Open PR proving affine POST-composition invariance of MCAtMost/MCLe/MCGe (output side only). This bundle proves the missing input side plus sequential/parallel composition and conjugation; post-composition appears only as an internal companion lemma and is disclosed, not claimed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/730",
+      "relationship": "Open PR on linear readout of a chi layer after a bijective affine pre-layer, in its own row-defect model; not a general MCAtMost pre-composition law and not a lower-bound transfer."
+    }
+  ],
+  "research_direction": "Keccak-f[1600] multiplicative (XOR/AND) circuit bounds: Cost Model A composition laws for affine pre-layers, sequential and parallel composition.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/artifacts/keccak-f1600-and-circuit.json",
+        "title": "Credited keccak-f1600-and-circuit artifact (Bound24 Cost Model A definitions BF/gateSpan/MCAtMost, transcribed with definitional abbreviations)",
+        "authors": [
+          "MuncleUscles/keccak-proving contributors"
+        ],
+        "relationship": "Definitions BF/gateSpan/MCAtMost transcribed from this credited artifact, with Bit/Span/InSpan as definitionally identical abbreviations so the canonical statement fits the 32,768-byte pilot limit; the composition laws are proved for exactly that cost model, with no dependency credit claimed.",
+        "priority_evidence": "Credited formal result on the research branch."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/278",
+        "title": "Affine post-composition invariance of Keccak-f[1600] multiplicative complexity bounds (closest open work, output side only)",
+        "authors": [
+          "Reserve2"
+        ],
+        "relationship": "Closest open work: affine post-composition invariance on the output side only. This submission proves the input-side pre-composition law and the wider composition bundle, disclosing post-composition as prior art.",
+        "priority_evidence": "Open PR #278 on keccak-proving, checked 2026-12-14 before submission."
+      }
+    ],
+    "discovery_basis": "Substance-first census of keccak-proving credited claims and open PR bodies on 2026-12-14: Cost Model A composition was used concretely everywhere (round composition, batching) but the general laws were stated nowhere; only the output-side post-composition law exists as open PR #278."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-mc-composition-laws.json",
+    "reproduce": "Locally verified 2026-12-14 with Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 (Policy v7 pins): the bundle source compiles clean with the five listed imports, no sorry, axioms exactly propext/Classical.choice/Quot.sound. Canonical statement size measured locally by replicating the verifier's s-expression rendering (theorem type plus new-definition closure): 18,127 bytes, under the 32,768-byte pilot limit; the previous unwrapped statement rendered 52,194 bytes and was rejected before merit review with no penalty, hence this simplified fresh claim. With pnp tools pinned per track AGENTS.md: pnp check research/submissions/keccak-mc-composition-laws.json, then hosted Lean after signed submit."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x782e1fcc8Ac454C887EAbd726A8CB4E5ee77Db3c",
+    "contributions": "Candidate census (substance-first, closest credited/open work read in full), proof and local Lean 4.36.0 verification by Muse Spark (Meta AI) via Muse for the account owner. Definitions BF/gateSpan/MCAtMost transcribed from the credited keccak-f1600-and-circuit artifact (Bound24), with definitional Bit/Span/InSpan abbreviations for the canonical byte limit; no dependency credit is claimed or reused.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "Model-level composition laws only: no new Keccak round bound is proved here, and the lower-bound clause is for a fixed function F (the generic form of the track MCGe, which additionally quantifies over Computes representations). Parallel composition is the no-sharing upper bound; shared-gate batching savings are not addressed. Affine post-composition is proved only as the companion lemma needed for conjugation and is not claimed as novel. The Bit/Span/InSpan wrappers are definitional abbreviations only; they change no statement content."
+}
